@@ -1,28 +1,9 @@
+plugins {
+    id "com.android.library"
+}
+
 def getExtOrDefault(name, defaultValue) {
   return rootProject.ext.has(name) ? rootProject.ext.get(name) : defaultValue
-}
-
-buildscript {
-    // The Android Gradle plugin is only required when opening the android folder stand-alone.
-    // This avoids unnecessary downloads and potential conflicts when the library is included as a
-    // module dependency in an application project.
-    if (project == rootProject) {
-        repositories {
-            google()
-            jcenter()
-        }
-        dependencies {
-          //noinspection GradleDependency
-          classpath rootProject.ext.has('gradleBuildTools') ? rootProject.ext.get('gradleBuildTools') : 'com.android.tools.build:gradle:4.1.2'
-          classpath 'com.github.dcendents:android-maven-gradle-plugin:2.1'
-        }
-    }
-}
-
-apply plugin: 'com.android.library'
-
-if (project == rootProject) {
-  apply plugin: 'com.github.dcendents.android-maven'
 }
 
 android {
