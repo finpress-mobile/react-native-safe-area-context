@@ -1,62 +1,52 @@
-def getExtOrDefault(name, defaultValue) {
-  return rootProject.ext.has(name) ? rootProject.ext.get(name) : defaultValue
-}
-
-buildscript {
-    // The Android Gradle plugin is only required when opening the android folder stand-alone.
-    // This avoids unnecessary downloads and potential conflicts when the library is included as a
-    // module dependency in an application project.
-    if (project == rootProject) {
-        repositories {
-            google()
-            jcenter()
-        }
-        dependencies {
-          //noinspection GradleDependency
-          classpath rootProject.ext.has('gradleBuildTools') ? rootProject.ext.get('gradleBuildTools') : 'com.android.tools.build:gradle:4.1.2'
-          classpath 'com.github.dcendents:android-maven-gradle-plugin:2.1'
-        }
-    }
-}
-
-apply plugin: 'com.android.library'
-
-if (project == rootProject) {
-  apply plugin: 'com.github.dcendents.android-maven'
+plugins {
+    id "com.android.library"
+    id "maven-publish"
 }
 
 android {
-  compileSdkVersion getExtOrDefault('compileSdkVersion', 28)
+    compileSdkVersion 30
 
-  defaultConfig {
-    minSdkVersion getExtOrDefault('minSdkVersion', 16)
-    targetSdkVersion getExtOrDefault('targetSdkVersion', 28)
-  }
-  lintOptions{
-    abortOnError false
-  }
-}
-
-repositories {
-    google()
-    jcenter()
-    if (project == rootProject) {
-      maven {
-        url "https://a8c-libs.s3.amazonaws.com/android/react-native-mirror"
-      }
-    } else {
-      // When building as a dep, the RN's maven repo is locally in the node_modules folder
-      def nodeModulesPath = "${project.buildDir}/../../node_modules/"
-      maven { url "${nodeModulesPath}/react-native/android" }
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 30
+    }
+    lintOptions {
+        abortOnError false
     }
 }
 
+repositories {
+    if (project == rootProject) {
+        maven { url "https://a8c-libs.s3.amazonaws.com/android/react-native-mirror" }
+    } else {
+        // When building as a dep, the RN's maven repo is locally in the node_modules folder
+        def nodeModulesPath = "${project.buildDir}/../../node_modules/"
+        maven { url "${nodeModulesPath}/react-native/android" }
+    }
+
+    google()
+    mavenCentral()
+    jcenter()
+}
+
 dependencies {
-  if (project == rootProject) {
-    // If this is the root project (e.g. Jitpack), specify a version
-    implementation 'com.facebook.react:react-native:0.64.0'
-  } else {
-    //noinspection GradleDynamicVersion
-    api "com.facebook.react:react-native:+"
-  }
+    if (project == rootProject) {
+        // If this is the root project (e.g. Jitpack), specify a version
+        implementation 'com.facebook.react:react-native:0.64.0'
+    } else {
+        //noinspection GradleDynamicVersion
+        api "com.facebook.react:react-native:+"
+    }
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.github.wordpress-mobile'
+                artifactId = 'react-native-safe-area-context'
+            }
+        }
+    }
 }
