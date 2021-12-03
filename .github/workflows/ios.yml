@@ -3,7 +3,7 @@ name: iOS build
 on:
   push:
     branches:
-      - master
+      - trunk
     paths:
       - '.github/workflows/ios.yml'
       - 'ios/**'
