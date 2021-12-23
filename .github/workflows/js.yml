@@ -1,4 +1,4 @@
-name: JavaScript tests
+name: JavaScript tests # trivial change to trigger CI
 
 on:
   push:

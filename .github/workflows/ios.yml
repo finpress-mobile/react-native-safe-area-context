@@ -1,4 +1,4 @@
-name: iOS build
+name: iOS build # trivial change to trigger CI
 
 on:
   push:
